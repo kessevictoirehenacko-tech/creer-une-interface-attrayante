@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Assiette Dorée </title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- En-tête -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">L'ASSIETTE <span>DOREE</span></a>
+
+      <nav id="nav" class="nav">
+        <a href="#accueil">Accueil</a>
+        <a href="#carte">La Carte & Menus</a>
+        <a href="#reservation">Réserver</a>
+      </nav>
+
+      <div class="header-right">
+        <button id="open-cart" class="cart-pill">
+          <span>Panier</span>
+          <span id="cart-badge" class="badge">0</span>
+        </button>
+        <button id="burger" class="burger" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Accueil -->
+  <section id="accueil" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="tag">L'Assiette Dorée</span>
+        <h1>Plats variés, menus complets, desserts et boissons</h1>
+        <p>
+          Parcourez nos entrées, nos différents plats, nos formules menus, nos desserts
+          et nos boissons fraîches. Ajoutez ce que vous aimez à votre panier en un clic.
+        </p>
+        <div class="hero-actions">
+          <a href="#carte" class="btn btn-primary">Découvrir la carte</a>
+          <a href="#reservation" class="btn btn-secondary">Réserver une table</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img
+          src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+          alt="Assiette gourmande du restaurant"
+        />
+        <div class="hero-card-caption">
+          <strong>Cuisine Maison</strong>
+          <span>Plats, Menus, Desserts & Boissons</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Carte & Menus Interactifs -->
+  <section id="carte" class="section">
+    <div class="container">
+      <div class="section-top">
+        <span class="tag">Carte & Formules</span>
+        <h2>Tout notre choix à portée de clic</h2>
+        <p>Filtrez par rubrique ou tapez un mot-clé dans la barre de recherche.</p>
+      </div>
+
+      <div class="toolbar">
+        <input
+          type="text"
+          id="search"
+          class="search-input"
+          placeholder="Rechercher (ex: menu, poisson, gâteau, jus...)"
+        />
+
+        <div class="filters">
+          <button class="filter-btn active" data-cat="all">Tout</button>
+          <button class="filter-btn" data-cat="menu">Menus</button>
+          <button class="filter-btn" data-cat="entree">Entrées</button>
+          <button class="filter-btn" data-cat="plat">Plats</button>
+          <button class="filter-btn" data-cat="dessert">Desserts</button>
+          <button class="filter-btn" data-cat="boisson">Boissons</button>
+        </div>
+      </div>
+
+      <div id="dishes-grid" class="dishes-grid"></div>
+    </div>
+  </section>
+
+  <!-- Section Réservation -->
+  <section id="reservation" class="section section-soft">
+    <div class="container booking-layout">
+      <div class="booking-info">
+        <span class="tag">Réservation</span>
+        <h2>Réservez votre table facilement</h2>
+        <p>
+          Choisissez la date, l'heure et le nombre de personnes pour confirmer
+          votre venue au restaurant.
+        </p>
+        <ul class="info-list">
+          <li><strong>Horaires :</strong> Mardi – Dimanche, 11h30 – 23h00</li>
+          <li><strong>Adresse :</strong> Koumassi Bia sud , Abidjan</li>
+          <li><strong>Téléphone :</strong> +225 01 43 19 81 69 </li>
+        </ul>
+      </div>
+
+      <form id="reservation-form" class="card-form" novalidate>
+        <div class="field">
+          <label for="client-name">Votre nom complet</label>
+          <input type="text" id="client-name" placeholder="Ex : Victoire Kesse" required />
+        </div>
+
+        <div class="two-cols">
+          <div class="field">
+            <label for="client-phone">Téléphone</label>
+            <input type="tel" id="client-phone" placeholder="01 43 19 81 69" required />
+          </div>
+          <div class="field">
+            <label for="guests">Nombre de personnes</label>
+            <select id="guests">
+              <option value="1">1 personne</option>
+              <option value="2" selected>2 personnes</option>
+              <option value="3">3 personnes</option>
+              <option value="4">4 personnes</option>
+              <option value="6">6 personnes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-cols">
+          <div class="field">
+            <label for="res-date">Date</label>
+            <input type="date" id="res-date" required />
+          </div>
+          <div class="field">
+            <label for="res-time">Heure</label>
+            <input type="time" id="res-time" value="19:30" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary full">Confirmer la réservation</button>
+        <p id="res-message" class="message"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Modale Panier -->
+  <div id="cart-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Votre panier</h3>
+        <button id="close-cart" class="icon-close" aria-label="Fermer">&times;</button>
+      </div>
+
+      <div id="cart-list" class="cart-list"></div>
+
+      <div class="modal-foot">
+        <div class="total-line">
+          <span>Total</span>
+          <strong id="cart-total">0 FCFA</strong>
+        </div>
+        <div class="modal-buttons">
+          <button id="clear-cart" class="btn btn-ghost">Vider</button>
+          <button id="checkout-btn" class="btn btn-primary">Valider la commande</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div id="snackbar" class="snackbar">Ajouté au panier</div>
+
+  <!-- Pied de page -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <strong>L'Assiette Dorée</strong>
+      <span>Plats, Menus, Desserts & Boissons • HTML, CSS & JavaScript</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
